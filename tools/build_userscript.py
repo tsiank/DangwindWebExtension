@@ -7,10 +7,11 @@ D:\0音韻處理\dangwind_ruby.user.js
 
 import os
 
-EXT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+EXT_DIR = os.path.join(REPO_ROOT, "extension")
 DICT_JSON = os.path.join(EXT_DIR, "pinyin_dict.json")
 CONV_JSON = os.path.join(EXT_DIR, "zh_conv.json")
-OUT_USER_JS = os.path.join(EXT_DIR, "dangwind_ruby.user.js")
+OUT_USER_JS = os.path.join(REPO_ROOT, "userscript", "dangwind_ruby.user.js")
 
 TEMPLATE_HEAD = r"""// ==UserScript==
 // @name         唐韵中古拼音网页助手 (Dangwind Ruby & Font)

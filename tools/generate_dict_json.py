@@ -15,7 +15,8 @@ from fontTools.ttLib import TTFont
 DICT_YAML_PATH = r"D:\0音韻處理\Dangwind.dict.yaml"
 BASE_FONT_PATH = r"D:\0音韻處理\xhei square.ttf"
 
-OUT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT_DIR = os.path.join(REPO_ROOT, "extension")
 OUT_DICT_JSON = os.path.join(OUT_DIR, "pinyin_dict.json")
 OUT_CONV_JSON = os.path.join(OUT_DIR, "zh_conv.json")
 
