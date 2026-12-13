@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>切韵声韵母表 · Dangwind 拼音方案</title>
+  <style>
+    :root {
+      --bg: #f7f8fa;
+      --card: #ffffff;
+      --border: #d0d7de;
+      --border-strong: #8c959f;
+      --text: #1f2328;
+      --muted: #59636e;
+      --py: #0969da;
+      --py-alt: #cf222e;
+      --head-bg: #f0f3f6;
+      --subhead-bg: #f6f8fa;
+      --accent-bg: #fff8c5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.45;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      font-weight: 700;
+    }
+    .subtitle {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(420px, 1fr) minmax(640px, 1.45fr);
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 1180px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+      overflow-x: auto;
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 16px;
+      font-weight: 700;
+      border-left: 4px solid var(--py);
+      padding-left: 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      text-align: center;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 6px 8px;
+      vertical-align: middle;
+    }
+    thead th {
+      background: var(--head-bg);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .row-group {
+      background: var(--subhead-bg);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .char {
+      font-size: 15px;
+      font-weight: 600;
+      margin-right: 3px;
+    }
+    .py {
+      color: var(--py);
+      font-weight: 600;
+      font-family: "Consolas", "Segoe UI", monospace;
+    }
+    .py-red {
+      color: var(--py-alt);
+      font-weight: 600;
+      font-family: "Consolas", "Segoe UI", monospace;
+    }
+    .ipa {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      font-family: "Segoe UI", "Lucida Sans Unicode", sans-serif;
+    }
+    .entry + .entry {
+      margin-top: 5px;
+      padding-top: 4px;
+      border-top: 1px dashed #e5e8eb;
+    }
+    .highlight-th {
+      background: #f6c945;
+      color: #1f2328;
+    }
+    .she-cell {
+      font-weight: 700;
+      background: var(--subhead-bg);
+      white-space: nowrap;
+    }
+    .kh-cell {
+      background: #fafbfc;
+      white-space: nowrap;
+    }
+    .empty {
+      background: #fcfcfd;
+    }
+  </style>
+</head>
+<body>
+  <h1>切韵声韵母表（Dangwind 转写方案）</h1>
+  <p class="subtitle">包含切韵声母、介音（等的判断）、韵尾与声调、以及十六摄切韵韵母表（含国际音标对照）</p>
+
+  <div class="layout">
+    <div class="stack">
+      <!-- 1. 切韵声母 -->
+      <section class="card">
+        <h2>切韵声母</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>发音部位</th>
+              <th>全清</th>
+              <th>次清</th>
+              <th>全浊</th>
+              <th>次浊</th>
+              <th>全清</th>
+              <th>全浊</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="row-group">脣音</td>
+              <td><span class="char">幫</span><br><span class="py">p</span> <span class="ipa" style="display:inline">[p]</span></td>
+              <td><span class="char">滂</span><br><span class="py">ph(f)</span> <span class="ipa" style="display:inline">[pʰ]</span></td>
+              <td><span class="char">並</span><br><span class="py">b</span> <span class="ipa" style="display:inline">[b]</span></td>
+              <td><span class="char">明</span><br><span class="py">m</span> <span class="ipa" style="display:inline">[m]</span></td>
+              <td class="empty"></td>
+              <td class="empty"></td>
+            </tr>
+            <tr>
+              <td class="row-group">舌音（一四等）</td>
+              <td><span class="char">端</span><br><span class="py">t</span> <span class="ipa" style="display:inline">[t]</span></td>
+              <td><span class="char">透</span><br><span class="py">th(/)</span> <span class="ipa" style="display:inline">[tʰ]</span></td>
+              <td><span class="char">定</span><br><span class="py">d</span> <span class="ipa" style="display:inline">[d]</span></td>
+              <td><span class="char">泥</span><br><span class="py">n</span> <span class="ipa" style="display:inline">[n]</span></td>
+              <td class="empty"></td>
+              <td class="empty"></td>
+            </tr>
+            <tr>
+              <td class="row-group">舌音（二三等）</td>
+              <td><span class="char">知</span><br><span class="py">ti</span> <span class="ipa" style="display:inline">[ʈ]</span></td>
+              <td><span class="char">徹</span><br><span class="py">thi(/)</span> <span class="ipa" style="display:inline">[ʈʰ]</span></td>
+              <td><span class="char">澄</span><br><span class="py">di</span> <span class="ipa" style="display:inline">[ɖ]</span></td>
+              <td><span class="char">娘</span><br><span class="py">ni</span> <span class="ipa" style="display:inline">[ɳ]</span></td>
+              <td class="empty"></td>
+              <td class="empty"></td>
+            </tr>
+            <tr>
+              <td class="row-group" rowspan="3">齿音</td>
+              <td><span class="char">精</span><br><span class="py">c</span> <span class="ipa" style="display:inline">[ts]</span></td>
+              <td><span class="char">清</span><br><span class="py">ch(.)</span> <span class="ipa" style="display:inline">[ʦʰ]</span></td>
+              <td><span class="char">從</span><br><span class="py">z</span> <span class="ipa" style="display:inline">[dz]</span></td>
+              <td class="empty"></td>
+              <td><span class="char">心</span><br><span class="py">s</span> <span class="ipa" style="display:inline">[s]</span></td>
+              <td><span class="char">邪</span><br><span class="py">r</span> <span class="ipa" style="display:inline">[z]</span></td>
+            </tr>
+            <tr>
+              <td><span class="char">莊</span><br><span class="py">cr</span> <span class="ipa" style="display:inline">[ʧ]</span></td>
+              <td><span class="char">初</span><br><span class="py">chr</span> <span class="ipa" style="display:inline">[ʧʰ]</span></td>
+              <td><span class="char">崇</span><br><span class="py">zr</span> <span class="ipa" style="display:inline">[ʤ]</span></td>
+              <td class="empty"></td>
+              <td><span class="char">生</span><br><span class="py">sh</span> <span class="ipa" style="display:inline">[ʃ]</span></td>
+              <td><span class="char">俟</span><br><span class="py">rh</span> <span class="ipa" style="display:inline">[ʒ]</span></td>
+            </tr>
+            <tr>
+              <td><span class="char">章</span><br><span class="py">cj</span> <span class="ipa" style="display:inline">[tɕ]</span></td>
+              <td><span class="char">昌</span><br><span class="py">chj</span> <span class="ipa" style="display:inline">[tɕʰ]</span></td>
+              <td><span class="char">常</span><br><span class="py">j</span> <span class="ipa" style="display:inline">[dʑ]</span></td>
+              <td class="empty"></td>
+              <td><span class="char">書</span><br><span class="py">sj</span> <span class="ipa" style="display:inline">[ɕ]</span></td>
+              <td><span class="char">船</span><br><span class="py">jy</span> <span class="ipa" style="display:inline">[ʑ]</span></td>
+            </tr>
+            <tr>
+              <td class="row-group">牙音</td>
+              <td><span class="char">見</span><br><span class="py">k</span> <span class="ipa" style="display:inline">[k]</span></td>
+              <td><span class="char">谿</span><br><span class="py">kh</span> <span class="ipa" style="display:inline">[kʰ]</span></td>
+              <td><span class="char">群</span><br><span class="py">gi</span> <span class="ipa" style="display:inline">[g]</span></td>
+              <td><span class="char">疑</span><br><span class="py">ng</span> <span class="ipa" style="display:inline">[ŋ]</span></td>
+              <td class="empty"></td>
+              <td class="empty"></td>
+            </tr>
+            <tr>
+              <td class="row-group">喉音</td>
+              <td><span class="char">影</span><br><span class="py">'</span> <span class="ipa" style="display:inline">[ʔ]</span></td>
+              <td class="empty"></td>
+              <td><span class="char">云</span><br><span class="py">w</span> <span class="ipa" style="display:inline">[w]</span></td>
+              <td><span class="char">以</span><br><span class="py">y</span> <span class="ipa" style="display:inline">[j]</span></td>
+              <td><span class="char">曉</span><br><span class="py">h</span> <span class="ipa" style="display:inline">[h]</span></td>
+              <td><span class="char">匣</span><br><span class="py">g</span> <span class="ipa" style="display:inline">[ɦ]</span></td>
+            </tr>
+            <tr>
+              <td class="row-group">半舌音</td>
+              <td class="empty"></td>
+              <td class="empty"></td>
+              <td class="empty"></td>
+              <td><span class="char">來</span><br><span class="py">l</span> <span class="ipa" style="display:inline">[l]</span></td>
+              <td class="empty"></td>
+              <td class="empty"></td>
+            </tr>
+            <tr>
+              <td class="row-group">半齿音</td>
+              <td class="empty"></td>
+              <td class="empty"></td>
+              <td class="empty"></td>
+              <td><span class="char">日</span><br><span class="py">nj</span> <span class="ipa" style="display:inline">[ȵ]</span></td>
+              <td class="empty"></td>
+              <td class="empty"></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- 2. 介音（等的判断） -->
+      <section class="card">
+        <h2>介音（等的判断）</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>开合</th>
+              <th>一、四等</th>
+              <th>二等</th>
+              <th class="highlight-th">三等（三A等）</th>
+              <th class="highlight-th">三B等</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="row-group">开口</td>
+              <td class="py">ø</td>
+              <td class="py">a</td>
+              <td class="py">i</td>
+              <td class="py">ii</td>
+            </tr>
+            <tr>
+              <td class="row-group">合口</td>
+              <td class="py">u</td>
+              <td class="py">o</td>
+              <td class="py">v</td>
+              <td class="py">w</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- 3. 韵尾与声调 -->
+      <section class="card">
+        <h2>韵尾与声调</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>韵尾 \ 声调</th>
+              <th>平（33）</th>
+              <th>上（35）</th>
+              <th>去（41）</th>
+              <th>入（3）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="row-group">ø</td>
+              <td class="py">ø</td>
+              <td class="py-red">x</td>
+              <td class="py-red">h</td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td class="row-group">i</td>
+              <td class="py">i / l</td>
+              <td class="py">j</td>
+              <td class="py">y</td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td class="row-group">u</td>
+              <td class="py">u</td>
+              <td class="py">o</td>
+              <td class="py">w</td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td class="row-group">m</td>
+              <td class="py">m</td>
+              <td class="py">mp</td>
+              <td class="py">mb</td>
+              <td class="py">p</td>
+            </tr>
+            <tr>
+              <td class="row-group">n</td>
+              <td class="py">n</td>
+              <td class="py">nt</td>
+              <td class="py">nd</td>
+              <td class="py">t</td>
+            </tr>
+            <tr>
+              <td class="row-group">q</td>
+              <td class="py">q</td>
+              <td class="py">qk</td>
+              <td class="py">qg</td>
+              <td class="py">k</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+
+    <!-- 4. 切韵韵母表 -->
+    <section class="card">
+      <h2>切韵韵母表</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>摄</th>
+            <th>开合</th>
+            <th>一等</th>
+            <th>二等</th>
+            <th>三等（子）</th>
+            <th>三等（丑）</th>
+            <th>三等（寅A）|（寅B）</th>
+            <th>四等</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- 止 -->
+          <tr>
+            <td class="she-cell" rowspan="2">止</td>
+            <td class="kh-cell">开</td>
+            <td class="empty"></td>
+            <td class="empty"></td>
+            <td><div class="entry">微 <span class="py">iül</span><span class="ipa">[iɨ]</span></div></td>
+            <td><div class="entry">之 <span class="py">il</span><span class="ipa">[ɨ]</span></div></td>
+            <td>
+              <div class="entry">支 <span class="py">ie|ee</span><span class="ipa">[ie|ɨe]</span></div>
+              <div class="entry">脂 <span class="py">i|ii</span><span class="ipa">[i|ɨi]</span></div>
+            </td>
+            <td class="empty"></td>
+          </tr>
+          <tr>
+            <td class="kh-cell">合</td>
+            <td class="empty"></td>
+            <td class="empty"></td>
+            <td><div class="entry">微 <span class="py">ül</span><span class="ipa">[uɨ]</span></div></td>
+            <td class="empty"></td>
+            <td>
+              <div class="entry">支 <span class="py">üe|we</span><span class="ipa">[ye|ʉe]</span></div>
+              <div class="entry">脂 <span class="py">üi|wi</span><span class="ipa">[yi|ʉi]</span></div>
+            </td>
+            <td class="empty"></td>
+          </tr>
+
+          <!-- 蟹 -->
+          <tr>
+            <td class="she-cell" rowspan="2">蟹</td>
+            <td class="kh-cell">开</td>
+            <td>
+              <div class="entry">泰 <span class="py">ay</span><span class="ipa">[ɑi]</span></div>
+              <div class="entry">咍 <span class="py">oi</span><span class="ipa">[ʌi]</span></div>
+            </td>
+            <td>
+              <div class="entry">夬 <span class="py">aay</span><span class="ipa">[ai]</span></div>
+              <div class="entry">皆 <span class="py">aei</span><span class="ipa">[æi]</span></div>
+              <div class="entry">佳 <span class="py">ae</span><span class="ipa">[æ]</span></div>
+            </td>
+            <td><div class="entry">废 <span class="py">ioy</span><span class="ipa">[ɨʌi]</span></div></td>
+            <td class="empty"></td>
+            <td><div class="entry">祭 <span class="py">iey|eey</span><span class="ipa">[iei|ɨei]</span></div></td>
+            <td><div class="entry">齐 <span class="py">ei</span><span class="ipa">[ei]</span></div></td>
+          </tr>
+          <tr>
+            <td class="kh-cell">合</td>
+            <td>
+              <div class="entry">泰 <span class="py">uay</span><span class="ipa">[wɑi]</span></div>
+              <div class="entry">灰 <span class="py">ui</span><span class="ipa">[wʌi]</span></div>
+            </td>
+            <td>
+              <div class="entry">夬 <span class="py">oay</span><span class="ipa">[wai]</span></div>
+              <div class="entry">皆 <span class="py">oei</span><span class="ipa">[wæi]</span></div>
+              <div class="entry">佳 <span class="py">oe</span><span class="ipa">[wæ]</span></div>
+            </td>
+            <td><div class="entry">废 <span class="py">üoy</span><span class="ipa">[ʉʌi]</span></div></td>
+            <td class="empty"></td>
+            <td><div class="entry">祭 <span class="py">üey|wey</span><span class="ipa">[yei|ʉei]</span></div></td>
+            <td><div class="entry">齐 <span class="py">uei</span><span class="ipa">[wei]</span></div></td>
+          </tr>
+
+          <!-- 臻 -->
+          <tr>
+            <td class="she-cell" rowspan="2">臻</td>
+            <td class="kh-cell">开</td>
+            <td><div class="entry">痕 <span class="py">on</span><span class="ipa">[ʌn]</span></div></td>
+            <td class="empty"></td>
+            <td><div class="entry">殷 <span class="py">iun</span><span class="ipa">[ɨn]</span></div></td>
+            <td class="empty"></td>
+            <td>
+              <div class="entry">真 <span class="py">in|iin</span><span class="ipa">[in|ɨin]</span></div>
+              <div class="entry">臻 <span class="py">ein</span><span class="ipa">[ɨin]</span></div>
+            </td>
+            <td class="empty"></td>
+          </tr>
+          <tr>
+            <td class="kh-cell">合</td>
+            <td><div class="entry">魂 <span class="py">un</span><span class="ipa">[wʌn]</span></div></td>
+            <td class="empty"></td>
+            <td><div class="entry">文 <span class="py">ün</span><span class="ipa">[un]</span></div></td>
+            <td class="empty"></td>
+            <td><div class="entry">真 <span class="py">üin|win</span><span class="ipa">[yin|ʉin]</span></div></td>
+            <td class="empty"></td>
+          </tr>
+
+          <!-- 山 -->
+          <tr>
+            <td class="she-cell" rowspan="2">山</td>
+            <td class="kh-cell">开</td>
+            <td><div class="entry">寒 <span class="py">an</span><span class="ipa">[ɑn]</span></div></td>
+            <td>
+              <div class="entry">删 <span class="py">aan</span><span class="ipa">[an]</span></div>
+              <div class="entry">山 <span class="py">aen</span><span class="ipa">[æn]</span></div>
+            </td>
+            <td><div class="entry">元 <span class="py">ion</span><span class="ipa">[ɨʌn]</span></div></td>
+            <td class="empty"></td>
+            <td><div class="entry">仙 <span class="py">ien|een</span><span class="ipa">[ien|ɨen]</span></div></td>
+            <td><div class="entry">先 <span class="py">en</span><span class="ipa">[en]</span></div></td>
+          </tr>
+          <tr>
+            <td class="kh-cell">合</td>
+            <td><div class="entry">寒 <span class="py">uan</span><span class="ipa">[wɑn]</span></div></td>
+            <td>
+              <div class="entry">删 <span class="py">oan</span><span class="ipa">[wan]</span></div>
+              <div class="entry">山 <span class="py">oen</span><span class="ipa">[wæn]</span></div>
+            </td>
+            <td><div class="entry">元 <span class="py">üon</span><span class="ipa">[ʉʌn]</span></div></td>
+            <td class="empty"></td>
+            <td><div class="entry">仙 <span class="py">üen|wen</span><span class="ipa">[yen|ʉen]</span></div></td>
+            <td><div class="entry">先 <span class="py">uen</span><span class="ipa">[wen]</span></div></td>
+          </tr>
+
+          <!-- 果 -->
+          <tr>
+            <td class="she-cell" rowspan="2">果</td>
+            <td class="kh-cell">开</td>
+            <td><div class="entry">歌 <span class="py">a</span><span class="ipa">[ɑ]</span></div></td>
+            <td class="empty"></td>
+            <td class="empty"></td>
+            <td><div class="entry">歌 <span class="py">ia</span><span class="ipa">[ɨɑ]</span></div></td>
+            <td class="empty"></td>
+            <td class="empty"></td>
+          </tr>
+          <tr>
+            <td class="kh-cell">合</td>
+            <td><div class="entry">歌 <span class="py">ua</span><span class="ipa">[wɑ]</span></div></td>
+            <td class="empty"></td>
+            <td class="empty"></td>
+            <td><div class="entry">歌 <span class="py">üa</span><span class="ipa">[ʉɑ]</span></div></td>
+            <td class="empty"></td>
+            <td class="empty"></td>
+          </tr>
+
+          <!-- 假 -->
+          <tr>
+            <td class="she-cell" rowspan="2">假</td>
+            <td class="kh-cell">开</td>
+            <td class="empty"></td>
+            <td><div class="entry">麻 <span class="py">aa</span><span class="ipa">[a]</span></div></td>
+            <td class="empty"></td>
+            <td><div class="entry">麻 <span class="py-red">ea</span><span class="ipa">[ɨa]</span></div></td>
+            <td class="empty"></td>
+            <td class="empty"></td>
+          </tr>
+          <tr>
+            <td class="kh-cell">合</td>
+            <td class="empty"></td>
+            <td><div class="entry">麻 <span class="py">oa</span><span class="ipa">[wa]</span></div></td>
+            <td class="empty"></td>
+            <td class="empty"></td>
+            <td class="empty"></td>
+            <td class="empty"></td>
+          </tr>
+
+          <!-- 宕 -->
+          <tr>
+            <td class="she-cell" rowspan="2">宕</td>
+            <td class="kh-cell">开</td>
+            <td><div class="entry">唐 <span class="py">ang</span><span class="ipa">[ɑŋ]</span></div></td>
+            <td class="empty"></td>
+            <td class="empty"></td>
+            <td><div class="entry">阳 <span class="py">iang</span><span class="ipa">[ɨɑŋ]</span></div></td>
+            <td class="empty"></td>
+            <td class="empty"></td>
+          </tr>
+          <tr>
+            <td class="kh-cell">合</td>
+            <td><div class="entry">唐 <span class="py">uang</span><span class="ipa">[wɑŋ]</span></div></td>
+            <td class="empty"></td>
+            <td class="empty"></td>
+            <td><div class="entry">阳 <span class="py">üang</span><span class="ipa">[ʉɑŋ]</span></div></td>
+            <td class="empty"></td>
+            <td class="empty"></td>
+          </tr>
+
+          <!-- 梗 -->
+          <tr>
+            <td class="she-cell" rowspan="2">梗</td>
+            <td class="kh-cell">开</td>
+            <td class="empty"></td>
+            <td>
+              <div class="entry">耕 <span class="py">aeng</span><span class="ipa">[æŋ]</span></div>
+              <div class="entry">庚 <span class="py">aang</span><span class="ipa">[aŋ]</span></div>
+            </td>
+            <td class="empty"></td>
+            <td>
+              <div class="entry">清 <span class="py">ieng</span><span class="ipa">[ɨɛŋ]</span></div>
+              <div class="entry">庚 <span class="py-red">eang</span><span class="ipa">[ɨaŋ]</span></div>
+            </td>
+            <td class="empty"></td>
+            <td><div class="entry">青 <span class="py">eng</span><span class="ipa">[eŋ]</span></div></td>
+          </tr>
+          <tr>
+            <td class="kh-cell">合</td>
+            <td class="empty"></td>
+            <td>
+              <div class="entry">耕 <span class="py">oeng</span><span class="ipa">[wæŋ]</span></div>
+              <div class="entry">庚 <span class="py">oang</span><span class="ipa">[waŋ]</span></div>
+            </td>
+            <td class="empty"></td>
+            <td>
+              <div class="entry">清 <span class="py">üeng</span><span class="ipa">[ʉɛŋ]</span></div>
+              <div class="entry">庚 <span class="py-red">wang</span><span class="ipa">[ʉaŋ]</span></div>
+            </td>
+            <td class="empty"></td>
+            <td><div class="entry">青 <span class="py">ueng</span><span class="ipa">[weŋ]</span></div></td>
+          </tr>
+
+          <!-- 曾 -->
+          <tr>
+            <td class="she-cell" rowspan="2">曾</td>
+            <td class="kh-cell">开</td>
+            <td><div class="entry">登 <span class="py">ong</span><span class="ipa">[ʌŋ]</span></div></td>
+            <td class="empty"></td>
+            <td class="empty"></td>
+            <td><div class="entry">蒸 <span class="py">ing</span><span class="ipa">[ɨŋ]</span></div></td>
+            <td class="empty"></td>
+            <td class="empty"></td>
+          </tr>
+          <tr>
+            <td class="kh-cell">合</td>
+            <td><div class="entry">登 <span class="py">uong</span><span class="ipa">[wʌŋ]</span></div></td>
+            <td class="empty"></td>
+            <td class="empty"></td>
+            <td><div class="entry">职 <span class="py">üik</span><span class="ipa">[ʉɨk]</span></div></td>
+            <td class="empty"></td>
+            <td class="empty"></td>
+          </tr>
+
+          <!-- 通 -->
+          <tr>
+            <td class="she-cell" rowspan="2">通</td>
+            <td class="kh-cell">开</td>
+            <td><div class="entry">東 <span class="py">ung</span><span class="ipa">[əuŋ]</span></div></td>
+            <td class="empty"></td>
+            <td class="empty"></td>
+            <td><div class="entry">東 <span class="py">üng</span><span class="ipa">[ɨuŋ]</span></div></td>
+            <td class="empty"></td>
+            <td class="empty"></td>
+          </tr>
+          <tr>
+            <td class="kh-cell">合</td>
+            <td><div class="entry">冬 <span class="py">oong</span><span class="ipa">[oŋ]</span></div></td>
+            <td class="empty"></td>
+            <td class="empty"></td>
+            <td><div class="entry">钟 <span class="py">üong</span><span class="ipa">[ʉoŋ]</span></div></td>
+            <td class="empty"></td>
+            <td class="empty"></td>
+          </tr>
+
+          <!-- 江 -->
+          <tr>
+            <td class="she-cell">江</td>
+            <td class="kh-cell">开</td>
+            <td class="empty"></td>
+            <td><div class="entry">江 <span class="py">aung</span><span class="ipa">[auŋ]</span></div></td>
+            <td class="empty"></td>
+            <td class="empty"></td>
+            <td class="empty"></td>
+            <td class="empty"></td>
+          </tr>
+
+          <!-- 遇 -->
+          <tr>
+            <td class="she-cell" rowspan="2">遇</td>
+            <td class="kh-cell">开</td>
+            <td class="empty"></td>
+            <td class="empty"></td>
+            <td class="empty"></td>
+            <td><div class="entry">鱼 <span class="py">io</span><span class="ipa">[ɨʌ]</span></div></td>
+            <td class="empty"></td>
+            <td class="empty"></td>
+          </tr>
+          <tr>
+            <td class="kh-cell">合</td>
+            <td><div class="entry">模 <span class="py">o</span><span class="ipa">[o]</span></div></td>
+            <td class="empty"></td>
+            <td class="empty"></td>
+            <td><div class="entry">虞 <span class="py">üo</span><span class="ipa">[ʉo]</span></div></td>
+            <td class="empty"></td>
+            <td class="empty"></td>
+          </tr>
+
+          <!-- 豪 -->
+          <tr>
+            <td class="she-cell">豪</td>
+            <td class="kh-cell">开</td>
+            <td><div class="entry">豪 <span class="py">au</span><span class="ipa">[ɑu]</span></div></td>
+            <td><div class="entry">肴 <span class="py">aeu</span><span class="ipa">[æu]</span></div></td>
+            <td class="empty"></td>
+            <td class="empty"></td>
+            <td><div class="entry">宵 <span class="py">ieu|eeu</span><span class="ipa">[ieu|ɨeu]</span></div></td>
+            <td><div class="entry">蕭 <span class="py">eu</span><span class="ipa">[eu]</span></div></td>
+          </tr>
+
+          <!-- 流 -->
+          <tr>
+            <td class="she-cell">流</td>
+            <td class="kh-cell">开</td>
+            <td><div class="entry">侯 <span class="py">u</span><span class="ipa">[əu]</span></div></td>
+            <td class="empty"></td>
+            <td class="empty"></td>
+            <td>
+              <div class="entry">尤 <span class="py">ü</span><span class="ipa">[u]</span></div>
+              <div class="entry">幽 <span class="py">iu</span><span class="ipa">[ɨu]</span></div>
+            </td>
+            <td class="empty"></td>
+            <td class="empty"></td>
+          </tr>
+
+          <!-- 深 -->
+          <tr>
+            <td class="she-cell">深</td>
+            <td class="kh-cell">开</td>
+            <td class="empty"></td>
+            <td class="empty"></td>
+            <td class="empty"></td>
+            <td class="empty"></td>
+            <td><div class="entry">侵 <span class="py">im|iim</span><span class="ipa">[im|ɨim]</span></div></td>
+            <td class="empty"></td>
+          </tr>
+
+          <!-- 咸 -->
+          <tr>
+            <td class="she-cell" rowspan="2">咸</td>
+            <td class="kh-cell">开</td>
+            <td>
+              <div class="entry">谈 <span class="py">am</span><span class="ipa">[ɑm]</span></div>
+              <div class="entry">覃 <span class="py">om</span><span class="ipa">[ʌm]</span></div>
+            </td>
+            <td>
+              <div class="entry">衔 <span class="py">aam</span><span class="ipa">[am]</span></div>
+              <div class="entry">咸 <span class="py">aem</span><span class="ipa">[æm]</span></div>
+            </td>
+            <td><div class="entry">严 <span class="py">iom</span><span class="ipa">[ɨʌm]</span></div></td>
+            <td class="empty"></td>
+            <td><div class="entry">盐 <span class="py">iem|eem</span><span class="ipa">[iem|ɨem]</span></div></td>
+            <td><div class="entry">添 <span class="py">em</span><span class="ipa">[em]</span></div></td>
+          </tr>
+          <tr>
+            <td class="kh-cell">合</td>
+            <td class="empty"></td>
+            <td class="empty"></td>
+            <td><div class="entry">凡 <span class="py">üom</span><span class="ipa">[ʉʌm]</span></div></td>
+            <td class="empty"></td>
+            <td class="empty"></td>
+            <td class="empty"></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+</body>
+</html>
