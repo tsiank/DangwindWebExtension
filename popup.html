@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>唐韵中古拼音设置</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div>
+        <h1>唐韵中古拼音助手</h1>
+        <p class="subtitle">字体 · 行距 · Ruby注音 · 多音字高亮</p>
+      </div>
+      <label class="switch" title="全局总开关">
+        <input type="checkbox" id="globalEnabled">
+        <span class="slider"></span>
+      </label>
+    </header>
+
+    <section class="card site-card">
+      <div class="card-title">
+        <span>当前网站：<strong id="currentHost">-</strong></span>
+        <button id="clearSiteRule" class="btn-link" title="恢复使用全局设置">恢复全局</button>
+      </div>
+      <div class="row">
+        <label class="check-label"><input type="checkbox" id="siteEnabled"> 本站启用插件</label>
+        <label class="check-label"><input type="checkbox" id="siteRubyEnabled"> 本站加注 Ruby</label>
+      </div>
+      <div class="row">
+        <span>本站行距：</span>
+        <input type="range" id="siteLineHeightRange" min="1.2" max="3.0" step="0.05">
+        <input type="number" id="siteLineHeight" min="1.0" max="4.0" step="0.05" class="num-input">
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-title"><span>全局字体设置</span>
+        <label class="check-label"><input type="checkbox" id="fontEnabled"> 强制字体</label>
+      </div>
+      <div class="field">
+        <label for="zhFont">中文字体</label>
+        <input type="text" id="zhFont" list="zhFontList" placeholder="例如 XHei Square">
+        <datalist id="zhFontList">
+          <option value="XHei Square">
+          <option value="XHei唐韵拼音原寸v5">
+          <option value="XHei唐韵拼音等宽真四号v2">
+          <option value="方正屏显雅宋_GBK">
+          <option value="Microsoft YaHei">
+          <option value="SimSun">
+        </datalist>
+      </div>
+      <div class="field">
+        <label for="enFont">英文 / 拼音字体</label>
+        <input type="text" id="enFont" list="enFontList" placeholder="例如 Segoe UI">
+        <datalist id="enFontList">
+          <option value="Segoe UI">
+          <option value="Times New Roman">
+          <option value="Arial">
+          <option value="Cambria">
+        </datalist>
+      </div>
+      <div class="row">
+        <span>全局默认行距：</span>
+        <input type="range" id="defaultLineHeightRange" min="1.2" max="3.0" step="0.05">
+        <input type="number" id="defaultLineHeight" min="1.0" max="4.0" step="0.05" class="num-input">
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-title"><span>Ruby 注音、简繁与多音字设置</span>
+        <label class="check-label"><input type="checkbox" id="rubyEnabled"> 全局开启 Ruby</label>
+      </div>
+      <div class="row">
+        <span>简繁转换：</span>
+        <select id="zhConvMode" class="select-input">
+          <option value="off">不转换（保持原文）</option>
+          <option value="s2t">简体 → 繁体</option>
+          <option value="t2s">繁体 → 简体</option>
+        </select>
+      </div>
+      <div class="row">
+        <span>元严废并存拼法：</span>
+        <select id="oaPreference" class="select-input">
+          <option value="o">只显示 ion / iom / ioy 类</option>
+          <option value="a">只显示 ian / iam / iay 类</option>
+          <option value="both">两类都保留（标为多音）</option>
+        </select>
+      </div>
+      <div class="row">
+        <label class="check-label"><input type="checkbox" id="filterLowFreqPoly"> 过滤 4% 低频音后再判定多音字</label>
+      </div>
+      <div class="row">
+        <span>拼音字号 (em)：</span>
+        <input type="range" id="rubySizeRange" min="0.35" max="0.85" step="0.02">
+        <input type="number" id="rubySizeEm" min="0.3" max="1.0" step="0.02" class="num-input">
+      </div>
+      <div class="row">
+        <span>拼音距汉字 (em)：</span>
+        <input type="range" id="rubyOffsetRange" min="-0.2" max="0.6" step="0.02">
+        <input type="number" id="rubyOffsetEm" min="-0.3" max="1.0" step="0.02" class="num-input">
+      </div>
+      <div class="row">
+        <span>拼音左右间距 (em)：</span>
+        <input type="range" id="rubyGapRange" min="0" max="0.5" step="0.02">
+        <input type="number" id="rubyGapEm" min="0" max="0.8" step="0.02" class="num-input">
+      </div>
+      <div class="row">
+        <label class="check-label"><input type="checkbox" id="rubyMonoEnabled"> 等宽对齐 (em)：</label>
+        <input type="range" id="rubyMonoWidthRange" min="1.5" max="3.5" step="0.1">
+        <input type="number" id="rubyMonoWidthEm" min="1.2" max="5.0" step="0.1" class="num-input">
+      </div>
+      <div class="row colors">
+        <label>多音字颜色：<input type="color" id="polyColor"></label>
+        <label>单音字颜色：<input type="color" id="normalColor"></label>
+      </div>
+      <p class="hint">提示：网页中多音字拼音会以醒目颜色显示，鼠标悬停可看全部读音，点击拼音可切换读音。</p>
+    </section>
+
+    <footer class="footer">
+      <button id="saveBtn" class="btn-primary">保存并应用</button>
+      <button id="resetBtn" class="btn-secondary">恢复默认</button>
+    </footer>
+    <div id="statusMsg" class="status"></div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

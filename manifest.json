@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "唐韵中古拼音网页助手 (Dangwind Ruby & Font)",
+  "version": "1.0.0",
+  "description": "强制网页使用指定中英字体、自定义全局/单站行距，并为网页汉字加注中古汉语（唐韵2026）Ruby 拼音，多音字高亮提醒与点击切音。",
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["pinyin_dict.json", "zh_conv.json"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "唐韵中古拼音设置"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
