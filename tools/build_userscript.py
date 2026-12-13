@@ -51,6 +51,7 @@ TEMPLATE_BODY = r"""
     rubyMonoWidthEm: 2.2,
     filterLowFreqPoly: true,
     oaPreference: "o",
+    toneDisplayMode: "tone",
     zhConvMode: "off",
     polyColor: "#d93025",
     normalColor: "#555555",
@@ -122,6 +123,7 @@ TEMPLATE_BODY = r"""
       rubyMonoWidthEm: Number(settings.rubyMonoWidthEm) || 2.2,
       filterLowFreqPoly: settings.filterLowFreqPoly !== undefined ? Boolean(settings.filterLowFreqPoly) : true,
       oaPreference: settings.oaPreference || "o",
+      toneDisplayMode: settings.toneDisplayMode || "tone",
       zhConvMode: zhConvMode || "off",
       polyColor: settings.polyColor || "#d93025",
       normalColor: settings.normalColor || "#555555"
@@ -253,7 +255,28 @@ TEMPLATE_BODY = r"""
     return false;
   }
 
-  function splitPinyinEntry(rawList, filterLowFreq, oaPreference) {
+  const TONE_TO_CODA_RULES = [
+    [/ám/g, "amp"], [/án/g, "ant"], [/áŋ/g, "aqk"], [/áu/g, "ao"], [/á/g, "ax"],
+    [/àm/g, "amb"], [/àn/g, "and"], [/àŋ/g, "aqg"], [/ày/g, "ay"], [/àu/g, "aw"], [/à/g, "ah"],
+    [/ém/g, "emp"], [/én/g, "ent"], [/éŋ/g, "eqk"], [/éi/g, "ej"], [/éu/g, "eo"], [/é/g, "ex"],
+    [/èm/g, "emb"], [/èn/g, "end"], [/èŋ/g, "eqg"], [/eèy/g, "eey"], [/([ivywü])èy/g, "$1ey"], [/èi/g, "ey"], [/èu/g, "ew"], [/è/g, "eh"],
+    [/ím/g, "imp"], [/ín/g, "int"], [/íŋ/g, "iqk"], [/íl/g, "ij"], [/í/g, "ix"],
+    [/ìm/g, "imb"], [/ìn/g, "ind"], [/ìŋ/g, "iqg"], [/ìl/g, "iy"], [/ì/g, "ih"],
+    [/óm/g, "omp"], [/ón/g, "ont"], [/óŋ/g, "oqk"], [/ói/g, "oj"], [/ó/g, "ox"],
+    [/òm/g, "omb"], [/òn/g, "ond"], [/òŋ/g, "oqg"], [/([ivü])òy/g, "$1oy"], [/òi/g, "oy"], [/ò/g, "oh"],
+    [/úm/g, "ump"], [/ún/g, "unt"], [/úŋ/g, "uqk"], [/úi/g, "uj"], [/ú/g, "ux"],
+    [/ùm/g, "umb"], [/ùn/g, "und"], [/ùŋ/g, "uqg"], [/ùi/g, "uy"], [/ù/g, "uh"],
+    [/ǘm/g, "ümp"], [/ǘn/g, "ünt"], [/ǘŋ/g, "üqk"], [/ǘi/g, "üj"], [/ǘ/g, "üx"],
+    [/ǜm/g, "ümb"], [/ǜn/g, "ünd"], [/ǜŋ/g, "üqg"], [/ǜi/g, "üy"], [/ǜ/g, "üh"]
+  ];
+
+  function toCodaMarkedPinyin(py) {
+    let s = py;
+    for (const [re, repl] of TONE_TO_CODA_RULES) s = s.replace(re, repl);
+    return s;
+  }
+
+  function splitPinyinEntry(rawList, filterLowFreq, oaPreference, toneDisplayMode) {
     const parsed = rawList.map((item) => {
       let s = item;
       let isLow = false;
@@ -269,6 +292,7 @@ TEMPLATE_BODY = r"""
         oa = "a";
         s = s.slice(0, -2);
       }
+      if (toneDisplayMode === "coda") s = toCodaMarkedPinyin(s);
       return { py: s, isLow, oa };
     });
 
@@ -327,7 +351,7 @@ TEMPLATE_BODY = r"""
           frag.appendChild(document.createTextNode(buf));
           buf = "";
         }
-        const { allPys, normalPys, isPoly } = splitPinyinEntry(rawList, cfg.filterLowFreqPoly, cfg.oaPreference);
+        const { allPys, normalPys, isPoly } = splitPinyinEntry(rawList, cfg.filterLowFreqPoly, cfg.oaPreference, cfg.toneDisplayMode);
         const ruby = document.createElement("ruby");
         ruby.className = "dg-ruby";
         if (origCh !== ch) ruby.dataset.orig = origCh;
@@ -622,6 +646,13 @@ TEMPLATE_BODY = r"""
           </select>
         </div>
         <div class="dg-row">
+          <span>上去声</span>
+          <select id="dg_toneMode">
+            <option value="tone">声调符号（á/à）</option>
+            <option value="coda">韵尾标记（ax/ah）</option>
+          </select>
+        </div>
+        <div class="dg-row">
           <span>元严废</span>
           <select id="dg_oaPref">
             <option value="o">只显 ion/iom/ioy</option>
@@ -698,6 +729,7 @@ TEMPLATE_BODY = r"""
       document.getElementById("dg_zhFont").value = s.zhFont;
       document.getElementById("dg_enFont").value = s.enFont;
       document.getElementById("dg_zhConv").value = s.zhConvMode || "off";
+      document.getElementById("dg_toneMode").value = s.toneDisplayMode || "tone";
       document.getElementById("dg_oaPref").value = s.oaPreference || "o";
       document.getElementById("dg_filter4").checked = s.filterLowFreqPoly !== false;
 
@@ -733,6 +765,7 @@ TEMPLATE_BODY = r"""
         zhFont: document.getElementById("dg_zhFont").value.trim(),
         enFont: document.getElementById("dg_enFont").value.trim(),
         zhConvMode: document.getElementById("dg_zhConv").value,
+        toneDisplayMode: document.getElementById("dg_toneMode").value,
         oaPreference: document.getElementById("dg_oaPref").value,
         filterLowFreqPoly: document.getElementById("dg_filter4").checked,
         rubySizeEm: parseFloat(document.getElementById("dg_rSize").value) || 0.55,

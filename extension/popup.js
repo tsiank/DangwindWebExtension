@@ -12,6 +12,7 @@ const DEFAULT_SETTINGS = {
   rubyMonoWidthEm: 2.2,
   filterLowFreqPoly: true,
   oaPreference: "o",
+  toneDisplayMode: "tone",
   zhConvMode: "off",
   polyColor: "#d93025",
   normalColor: "#555555",
@@ -39,6 +40,7 @@ function renderUI(settings) {
   $("defaultLineHeightRange").value = settings.defaultLineHeight;
   $("rubyEnabled").checked = settings.rubyEnabled;
   $("zhConvMode").value = settings.zhConvMode || "off";
+  $("toneDisplayMode").value = settings.toneDisplayMode || "tone";
   $("oaPreference").value = settings.oaPreference || "o";
   $("filterLowFreqPoly").checked = settings.filterLowFreqPoly !== undefined ? settings.filterLowFreqPoly : true;
   $("rubySizeEm").value = settings.rubySizeEm;
@@ -105,6 +107,7 @@ async function init() {
       defaultLineHeight: parseFloat($("defaultLineHeight").value) || 1.95,
       rubyEnabled: $("rubyEnabled").checked,
       zhConvMode: $("zhConvMode").value,
+      toneDisplayMode: $("toneDisplayMode").value,
       oaPreference: $("oaPreference").value,
       filterLowFreqPoly: $("filterLowFreqPoly").checked,
       rubySizeEm: parseFloat($("rubySizeEm").value) || 0.55,
